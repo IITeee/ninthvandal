@@ -582,6 +582,26 @@ p {
   color: var(--faint);
 }
 
+.faq-list {
+  display: grid;
+  gap: 12px;
+}
+
+.faq-item {
+  border: 1px solid var(--line);
+  background: linear-gradient(180deg, var(--slate), var(--obsidian-2));
+  padding: 22px 24px;
+}
+
+.faq-item h3 {
+  font-size: clamp(1.2rem, 2.4vw, 1.55rem);
+  margin-bottom: 10px;
+}
+
+.faq-item p {
+  margin: 0;
+}
+
 .specs {
   display: grid;
   grid-template-columns: repeat(4, 1fr);

@@ -8,15 +8,43 @@ import "./globals.css";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { StudioIntro } from "@/components/StudioIntro";
-import { GAME_TITLE, STUDIO_NAME } from "@/config/siteConfig";
+import { STUDIO_NAME } from "@/config/siteConfig";
+import { HOME_DESCRIPTION, HOME_TITLE, OG_IMAGE, SITE_URL } from "@/config/seo";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: `${STUDIO_NAME} — ${GAME_TITLE}`,
+    default: HOME_TITLE,
     template: `%s — ${STUDIO_NAME}`,
   },
-  description:
-    "Ninth Vandal is the studio behind Where Saints Sleep, an actioncam survival-horror FPS following reporter Emma through Kyiv. Available Jan 2027.",
+  description: HOME_DESCRIPTION,
+  applicationName: STUDIO_NAME,
+  authors: [{ name: STUDIO_NAME, url: SITE_URL }],
+  creator: STUDIO_NAME,
+  publisher: STUDIO_NAME,
+  category: "games",
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: "/",
+    siteName: STUDIO_NAME,
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+    images: [OG_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+    images: [OG_IMAGE.url],
+  },
   icons: {
     icon: "/favicon.png",
     apple: "/brand/apple-touch-icon.png",
@@ -33,12 +61,6 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
-        <meta property="og:title" content="Ninth Vandal" />
-        <meta property="og:image" content="/og.jpg" />
-        <meta property="og:image:type" content="image/jpeg" />
-        <meta property="og:image:width" content="1200" />
-        <meta property="og:image:height" content="630" />
-        <meta name="twitter:card" content="summary_large_image" />
         <script dangerouslySetInnerHTML={{ __html: introBootScript }} />
       </head>
       <body>

@@ -1,8 +1,40 @@
+import type { Metadata } from "next";
 import { ContactSlot } from "@/components/ContactSlot";
 import { EpicCta } from "@/components/EpicCta";
 import { HudClock } from "@/components/HudClock";
+import { JsonLd } from "@/components/JsonLd";
 import { LightboxGallery } from "@/components/LightboxGallery";
 import { GAME_TITLE, STUDIO_NAME, siteConfig } from "@/config/siteConfig";
+import {
+  HOME_DESCRIPTION,
+  HOME_TITLE,
+  OG_IMAGE,
+  SITE_URL,
+  absoluteUrl,
+} from "@/config/seo";
+
+export const metadata: Metadata = {
+  title: {
+    absolute: HOME_TITLE,
+  },
+  description: HOME_DESCRIPTION,
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    url: "/",
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+    images: [OG_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+    images: [OG_IMAGE.url],
+  },
+};
 
 const shots = [
   {
@@ -43,9 +75,102 @@ const shots = [
   },
 ];
 
+const xboxPlatform = siteConfig.platforms.xbox.replace(/\s+planned$/i, "");
+
+function buyOrWishlistAnswer(): string {
+  if (siteConfig.epicStoreUrl) {
+    return `${GAME_TITLE} is available on the Epic Games Store at ${siteConfig.epicStoreUrl}.`;
+  }
+  return `${GAME_TITLE} is coming to the Epic Games Store, and the link will appear on this site.`;
+}
+
+const faqs = [
+  {
+    question: "What kind of game is Where Saints Sleep?",
+    answer:
+      "Where Saints Sleep is an actioncam survival horror FPS from Ninth Vandal. It is a first-person shooter set in Kyiv, following reporter Emma with the camera at head height.",
+  },
+  {
+    question: "Who do you play as?",
+    answer:
+      "You play as Emma, a reporter. You explore, fight, use a flashlight, search what you find, film evidence, and get the footage out.",
+  },
+  {
+    question: "Is the game co-op?",
+    answer:
+      "Yes. Two players can play online with a code or over a local network / LAN. There is no split screen, and each player needs their own computer. Friend Pass means only one player needs to own the game.",
+  },
+  {
+    question: "When does it release, and what does it cost?",
+    answer: `${GAME_TITLE} is planned to release on ${siteConfig.plannedReleaseDate} for ${siteConfig.price} on PC.`,
+  },
+  {
+    question: "Where can I buy or wishlist it?",
+    answer: buyOrWishlistAnswer(),
+  },
+  {
+    question: "Which platforms is it on?",
+    answer: `It launches on PC through the Epic Games Store, and an ${xboxPlatform} version is planned.`,
+  },
+];
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
+      name: STUDIO_NAME,
+      url: `${SITE_URL}/`,
+      logo: `${SITE_URL}/brand/ninthvandal_logo_transparent.png`,
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      name: STUDIO_NAME,
+      url: `${SITE_URL}/`,
+      inLanguage: "en",
+      publisher: { "@id": `${SITE_URL}/#organization` },
+    },
+    {
+      "@type": "VideoGame",
+      "@id": `${SITE_URL}/#game`,
+      name: GAME_TITLE,
+      url: absoluteUrl("/"),
+      description: HOME_DESCRIPTION,
+      image: `${SITE_URL}/og.jpg`,
+      genre: ["Survival horror", "Actioncam", "FPS", "First-person shooter"],
+      gamePlatform: ["PC"],
+      playMode: "https://schema.org/CoOp",
+      applicationCategory: "Game",
+      inLanguage: "en",
+      publisher: { "@id": `${SITE_URL}/#organization` },
+      author: { "@id": `${SITE_URL}/#organization` },
+      offers: {
+        "@type": "Offer",
+        price: "24.99",
+        priceCurrency: "USD",
+      },
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${SITE_URL}/#faq`,
+      mainEntity: faqs.map((item) => ({
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.answer,
+        },
+      })),
+    },
+  ],
+};
+
 export default function HomePage() {
   return (
     <main>
+      <JsonLd data={structuredData} />
       <section className="hero" aria-label={`${GAME_TITLE} key art`}>
         <img
           className="hero-art"
@@ -92,6 +217,10 @@ export default function HomePage() {
               materials, key art, and screenshots are collected on the press
               page.
             </p>
+            <p className="note" lang="sv">
+              Where Saints Sleep är ett FPS-spel i genren survival horror, där
+              du som reportern Emma kämpar för att överleva i Kiev.
+            </p>
           </div>
           <div className="cover-frame">
             <img
@@ -119,8 +248,9 @@ export default function HomePage() {
             <div>
               <p className="lede">
                 Follow reporter Emma through Kyiv with the camera at head
-                height. Explore, fight, use a flashlight, search what you find,
-                film evidence, and get the footage out.
+                height in this first-person survival horror shooter. Explore,
+                fight, use a flashlight, search what you find, film evidence,
+                and get the footage out.
               </p>
               <dl className="fact-list fact-card">
                 <div>
@@ -269,7 +399,8 @@ export default function HomePage() {
             <h2>Captured in camera</h2>
             <hr className="rule" />
             <p className="lede">
-              Actual gameplay screenshots. Select a frame to open the lightbox.
+              Actual gameplay screenshots from the survival horror FPS. Select a
+              frame to open the lightbox.
             </p>
           </div>
           <LightboxGallery shots={shots} />
@@ -309,7 +440,28 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section section-dark">
+      <section className="section section-dark" id="faq">
+        <div className="wrap">
+          <div className="section-head">
+            <p className="kicker">FAQ</p>
+            <h2>Questions about the game</h2>
+            <hr className="rule" />
+            <p className="lede">
+              Short answers about {GAME_TITLE}, the debut game from {STUDIO_NAME}.
+            </p>
+          </div>
+          <div className="faq-list">
+            {faqs.map((item) => (
+              <article className="faq-item" key={item.question}>
+                <h3>{item.question}</h3>
+                <p>{item.answer}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
         <div className="wrap split">
           <div>
             <p className="kicker">Release</p>

@@ -1,9 +1,29 @@
 import type { Metadata } from "next";
-import { COPYRIGHT, STUDIO_DOMAIN, STUDIO_NAME } from "@/config/siteConfig";
+import { COPYRIGHT, GAME_TITLE, STUDIO_DOMAIN, STUDIO_NAME } from "@/config/siteConfig";
+import { OG_IMAGE } from "@/config/seo";
+
+const PRIVACY_TITLE = "Privacy";
+const PRIVACY_DESCRIPTION = `Privacy notice for ${STUDIO_DOMAIN}, the official site for ${STUDIO_NAME} and ${GAME_TITLE}. Placeholder pending final legal text.`;
 
 export const metadata: Metadata = {
-  title: "Privacy",
-  description: `Privacy notice for ${STUDIO_DOMAIN}. Placeholder pending final legal text.`,
+  title: PRIVACY_TITLE,
+  description: PRIVACY_DESCRIPTION,
+  alternates: {
+    canonical: "/privacy/",
+  },
+  openGraph: {
+    type: "website",
+    url: "/privacy/",
+    title: `${PRIVACY_TITLE} — ${STUDIO_NAME}`,
+    description: PRIVACY_DESCRIPTION,
+    images: [OG_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${PRIVACY_TITLE} — ${STUDIO_NAME}`,
+    description: PRIVACY_DESCRIPTION,
+    images: [OG_IMAGE.url],
+  },
 };
 
 export default function PrivacyPage() {
