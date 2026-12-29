@@ -75,6 +75,15 @@ const shots = [
   },
 ];
 
+const xboxPlatform = siteConfig.platforms.xbox.replace(/\s+planned$/i, "");
+
+function buyOrWishlistAnswer(): string {
+  if (siteConfig.epicStoreUrl) {
+    return `${GAME_TITLE} is available on the Epic Games Store at ${siteConfig.epicStoreUrl}.`;
+  }
+  return `${GAME_TITLE} is coming to the Epic Games Store, and the link will appear on this site.`;
+}
+
 const faqs = [
   {
     question: "What kind of game is Where Saints Sleep?",
@@ -93,16 +102,15 @@ const faqs = [
   },
   {
     question: "When does it release, and what does it cost?",
-    answer: `${GAME_TITLE} is planned for ${siteConfig.plannedReleaseDate}. The Epic Games Store listing shows ${siteConfig.storeReleaseLabel}. The PC price is ${siteConfig.price}. ${siteConfig.platforms.xbox}.`,
+    answer: `${GAME_TITLE} is planned to release on ${siteConfig.plannedReleaseDate} for ${siteConfig.price} on PC.`,
   },
   {
     question: "Where can I buy or wishlist it?",
-    answer:
-      "The Epic Games Store page is currently in review and will link directly from this site once it is live.",
+    answer: buyOrWishlistAnswer(),
   },
   {
     question: "Which platforms is it on?",
-    answer: `${siteConfig.platforms.pc}. ${siteConfig.platforms.xbox}.`,
+    answer: `It launches on PC through the Epic Games Store, and an ${xboxPlatform} version is planned.`,
   },
 ];
 
@@ -119,7 +127,7 @@ const structuredData = {
     {
       "@type": "WebSite",
       "@id": `${SITE_URL}/#website`,
-      name: `${STUDIO_NAME} — ${GAME_TITLE}`,
+      name: STUDIO_NAME,
       url: `${SITE_URL}/`,
       inLanguage: "en",
       publisher: { "@id": `${SITE_URL}/#organization` },
@@ -135,7 +143,6 @@ const structuredData = {
       gamePlatform: ["PC"],
       playMode: "https://schema.org/CoOp",
       applicationCategory: "Game",
-      operatingSystem: "PC",
       inLanguage: "en",
       publisher: { "@id": `${SITE_URL}/#organization` },
       author: { "@id": `${SITE_URL}/#organization` },
@@ -143,7 +150,6 @@ const structuredData = {
         "@type": "Offer",
         price: "24.99",
         priceCurrency: "USD",
-        availability: "https://schema.org/PreOrder",
       },
     },
     {
@@ -212,8 +218,8 @@ export default function HomePage() {
               page.
             </p>
             <p className="note" lang="sv">
-              Where Saints Sleep är ett survival horror-spel och FPS-spel från
-              Ninth Vandal.
+              Where Saints Sleep är ett FPS-spel i genren survival horror, där
+              du som reportern Emma kämpar för att överleva i Kiev.
             </p>
           </div>
           <div className="cover-frame">
@@ -242,9 +248,9 @@ export default function HomePage() {
             <div>
               <p className="lede">
                 Follow reporter Emma through Kyiv with the camera at head
-                height. This first-person shooter is a survival horror game:
-                explore, fight, use a flashlight, search what you find, film
-                evidence, and get the footage out.
+                height in this first-person survival horror shooter. Explore,
+                fight, use a flashlight, search what you find, film evidence,
+                and get the footage out.
               </p>
               <dl className="fact-list fact-card">
                 <div>
