@@ -110,7 +110,7 @@ export default function PressPage() {
             </div>
             <div>
               <dt>Genre</dt>
-              <dd>Bodycam survival-horror FPS</dd>
+              <dd>Actioncam survival-horror FPS</dd>
             </div>
             <div>
               <dt>Protagonist</dt>
@@ -217,7 +217,7 @@ export default function PressPage() {
           <h2>Promotional art</h2>
           <hr className="rule" />
           <p>
-            These four images are atmospheric promotional art in the bodycam
+            These four images are atmospheric promotional art in the actioncam
             style. They are not gameplay screenshots.
           </p>
           <div className="download-grid">

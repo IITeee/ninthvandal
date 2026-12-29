@@ -8,7 +8,7 @@ const shots = [
   {
     src: "/media/screenshot_rainy_street.webp",
     full: "/media/screenshot_rainy_street-lg.webp",
-    alt: "Bodycam view of a rainy Kyiv street lit by a flashlight and an amber lamp",
+    alt: "Actioncam view of a rainy Kyiv street lit by a flashlight and an amber lamp",
     caption: "Rainy street",
   },
   {
@@ -59,7 +59,7 @@ export default function HomePage() {
           <h1 className="hero-title">{GAME_TITLE}</h1>
           <hr className="rule hero-rule" />
           <p className="lede" style={{ color: "var(--offwhite)" }}>
-            A bodycam survival-horror FPS. You are Emma, a reporter in Kyiv.
+            An actioncam survival-horror FPS. You are Emma, a reporter in Kyiv.
           </p>
           <div className="hero-meta">
             <span>{siteConfig.storeReleaseLabel}</span>
@@ -125,7 +125,7 @@ export default function HomePage() {
               <dl className="fact-list fact-card">
                 <div>
                   <dt>Genre</dt>
-                  <dd>Bodycam survival-horror FPS</dd>
+                  <dd>Actioncam survival-horror FPS</dd>
                 </div>
                 <div>
                   <dt>Protagonist</dt>
@@ -199,7 +199,7 @@ export default function HomePage() {
               <div className="veil" />
               <div className="body">
                 <p className="promo-label">Promotional art</p>
-                <h3>Bodycam</h3>
+                <h3>Actioncam</h3>
                 <p>
                   Head-height camera, wide field of view, rain on the lens.
                   Camera shake can be turned off.
@@ -275,7 +275,8 @@ export default function HomePage() {
           <LightboxGallery shots={shots} />
           <p className="note">
             The Temple frame shows a later location. Promotional images elsewhere
-            on this site are atmospheric art, not gameplay captures.
+            on this site are atmospheric art, not gameplay captures. The camera
+            look is bodycam-style first-person footage.
           </p>
         </div>
       </section>

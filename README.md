@@ -1,6 +1,6 @@
 # Ninth Vandal
 
-Public studio and game website for **Ninth Vandal** and its debut bodycam survival-horror FPS ***Where Saints Sleep***.
+Public studio and game website for **Ninth Vandal** and its debut actioncam survival-horror FPS ***Where Saints Sleep***.
 
 ## Configure
 
