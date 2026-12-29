@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     template: `%s — ${STUDIO_NAME}`,
   },
   description:
-    "Ninth Vandal is the studio behind Where Saints Sleep, a bodycam survival-horror FPS following reporter Emma through Kyiv. Available Jan 2027.",
+    "Ninth Vandal is the studio behind Where Saints Sleep, an actioncam survival-horror FPS following reporter Emma through Kyiv. Available Jan 2027.",
   icons: {
     icon: "/favicon.png",
     apple: "/brand/apple-touch-icon.png",
