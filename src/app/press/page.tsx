@@ -1,10 +1,30 @@
 import type { Metadata } from "next";
 import { ContactSlot } from "@/components/ContactSlot";
 import { GAME_TITLE, STUDIO_NAME, siteConfig } from "@/config/siteConfig";
+import { OG_IMAGE } from "@/config/seo";
+
+const PRESS_TITLE = `Press Kit for ${GAME_TITLE}`;
+const PRESS_DESCRIPTION = `Official press kit for ${GAME_TITLE}, the actioncam survival horror FPS from ${STUDIO_NAME}: logos, key art, screenshots, and fact sheet.`;
 
 export const metadata: Metadata = {
-  title: "Press Kit",
-  description: `Press kit for ${STUDIO_NAME} and ${GAME_TITLE}: logos, key art, screenshots, and fact sheet.`,
+  title: PRESS_TITLE,
+  description: PRESS_DESCRIPTION,
+  alternates: {
+    canonical: "/press/",
+  },
+  openGraph: {
+    type: "website",
+    url: "/press/",
+    title: `${PRESS_TITLE} — ${STUDIO_NAME}`,
+    description: PRESS_DESCRIPTION,
+    images: [OG_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${PRESS_TITLE} — ${STUDIO_NAME}`,
+    description: PRESS_DESCRIPTION,
+    images: [OG_IMAGE.url],
+  },
 };
 
 const logos = [
@@ -68,19 +88,49 @@ const keyArt = [
 ];
 
 const screenshots = [
-  "screenshot_rainy_street",
-  "screenshot_glowing_eyed_enemy",
-  "screenshot_library",
-  "screenshot_park_night",
-  "screenshot_red_street",
-  "screenshot_underground_temple",
+  {
+    name: "screenshot_rainy_street",
+    alt: "Gameplay screenshot of a rainy Kyiv street in Where Saints Sleep",
+  },
+  {
+    name: "screenshot_glowing_eyed_enemy",
+    alt: "Gameplay screenshot of a mutated figure with a glowing eye approaching through rain",
+  },
+  {
+    name: "screenshot_library",
+    alt: "Gameplay screenshot of a flashlight beam across bookshelves in a dark interior",
+  },
+  {
+    name: "screenshot_park_night",
+    alt: "Gameplay screenshot of a night park with rain, apartment windows, and a distant green glow",
+  },
+  {
+    name: "screenshot_red_street",
+    alt: "Gameplay screenshot of a street bathed in red light, with barricades and a truck",
+  },
+  {
+    name: "screenshot_underground_temple",
+    alt: "Gameplay screenshot of a candlelit underground temple with a stone altar",
+  },
 ] as const;
 
 const promo = [
-  "gen_kyiv_rain_street",
-  "gen_metro_station",
-  "gen_underground_temple",
-  "gen_coop_survivors",
+  {
+    name: "gen_kyiv_rain_street",
+    alt: "Promotional art of a rainy cobblestone street in Kyiv",
+  },
+  {
+    name: "gen_metro_station",
+    alt: "Promotional art of an ornate underground metro station",
+  },
+  {
+    name: "gen_underground_temple",
+    alt: "Promotional art of a candlelit underground temple",
+  },
+  {
+    name: "gen_coop_survivors",
+    alt: "Promotional art of two armed figures in a ruined library corridor",
+  },
 ] as const;
 
 export default function PressPage() {
@@ -92,8 +142,8 @@ export default function PressPage() {
         <hr className="rule" />
         <p className="lede">
           Official {STUDIO_NAME} logos, {GAME_TITLE} key art, gameplay
-          screenshots, and a fact sheet. Full-resolution files are available
-          below.
+          screenshots, and a fact sheet for the survival horror FPS.
+          Full-resolution files are available below.
         </p>
 
         <section className="section" style={{ paddingBottom: 24 }}>
@@ -199,12 +249,15 @@ export default function PressPage() {
           <h2>Gameplay screenshots</h2>
           <hr className="rule" />
           <div className="download-grid">
-            {screenshots.map((name) => (
-              <article className="download-card" key={name}>
-                <img src={`/media/${name}.webp`} alt={name.replaceAll("_", " ")} />
+            {screenshots.map((item) => (
+              <article className="download-card" key={item.name}>
+                <img src={`/media/${item.name}.webp`} alt={item.alt} />
                 <div className="meta">
-                  <h3>{name.replaceAll("_", " ")}</h3>
-                  <a href={`/press/downloads/${name}.png`} download={`${name}.png`}>
+                  <h3>{item.name.replaceAll("_", " ")}</h3>
+                  <a
+                    href={`/press/downloads/${item.name}.png`}
+                    download={`${item.name}.png`}
+                  >
                     Download PNG
                   </a>
                 </div>
@@ -221,12 +274,15 @@ export default function PressPage() {
             style. They are not gameplay screenshots.
           </p>
           <div className="download-grid">
-            {promo.map((name) => (
-              <article className="download-card" key={name}>
-                <img src={`/media/${name}.webp`} alt={`Promotional art: ${name.replaceAll("_", " ")}`} />
+            {promo.map((item) => (
+              <article className="download-card" key={item.name}>
+                <img src={`/media/${item.name}.webp`} alt={item.alt} />
                 <div className="meta">
-                  <h3>{name.replaceAll("_", " ")}</h3>
-                  <a href={`/press/downloads/${name}.png`} download={`${name}.png`}>
+                  <h3>{item.name.replaceAll("_", " ")}</h3>
+                  <a
+                    href={`/press/downloads/${item.name}.png`}
+                    download={`${item.name}.png`}
+                  >
                     Download PNG
                   </a>
                 </div>
